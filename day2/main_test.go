@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestHelloWorld(t *testing.T) {
 	want := "Hello, World!"
@@ -20,11 +23,37 @@ func TestRobotTravelDistance(t *testing.T) {
 		{"roygbv", 11},
 		{"vbgyor", 30},
 		{"vvvvvv", 35},
+		{"rvvvbg", 33},
+		{"rvgyyyoooo", 55},
+		{"rrrvvvbbbgggyyyooo", 103},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.program, func(t *testing.T) {
 			got := RobotTravelDistance(tt.program)
+			if got != tt.want {
+				t.Errorf("RobotTravelDistance() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestRobotOptimisedDistance(t *testing.T) {
+	tests := []struct {
+		program string
+		want    int
+	}{
+		{"rybryb", 32},
+		{"vrvbvg", 33},
+		{"groovyyoyo", 55},
+		{"roygbvroygbvroygbv", 103},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.program, func(t *testing.T) {
+			prog := RobotPathOptimise(tt.program)
+			fmt.Printf("Optimised program: %s\n", prog)
+			got := RobotTravelDistance(prog)
 			if got != tt.want {
 				t.Errorf("RobotTravelDistance() = %v, want %v", got, tt.want)
 			}
