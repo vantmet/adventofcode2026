@@ -41,53 +41,38 @@ func countSquares(input string, includeRotated bool) int {
 	var gridMaxY int = len(grid[0])
 	var squareCount int = 0
 
-	if includeRotated {
-		var trees []Tree
-		var treeCount = 0
-
-		for x := 0; x < gridMaxX; x++ {
-			for y := 0; y < gridMaxY; y++ {
-				if grid[x][y] == '#' {
-					treeCount++
-					trees = append(trees, Tree{treeCount, point{x, y}})
-				}
-			}
-		}
-
-		for i, treeA := range trees {
-			for j := i + 1; j < len(trees); j++ {
-				treeB := trees[j]
-				dx := treeB.position.x - treeA.position.x
-				dy := treeB.position.y - treeA.position.y
-				if dy <= 0 {
-					continue
-				}
-				pointC := point{treeB.position.x + dy, treeB.position.y - dx}
-				pointD := point{treeA.position.x + dy, treeA.position.y - dx}
-				if IsTree(pointC, gridMaxX, gridMaxY, grid) && IsTree(pointD, gridMaxX, gridMaxY, grid) {
-					squareCount++
-				}
-			}
-		}
-
-		return squareCount
-	}
+	var trees []Tree
+	var treeCount = 0
 
 	for x := 0; x < gridMaxX; x++ {
 		for y := 0; y < gridMaxY; y++ {
 			if grid[x][y] == '#' {
-				for stepsize := 1; stepsize+x < gridMaxX; stepsize++ {
-					if stepsize+y < gridMaxY {
-						if grid[x+stepsize][y] == '#' &&
-							grid[x][y+stepsize] == '#' &&
-							grid[x+stepsize][y+stepsize] == '#' {
-							squareCount++
-						}
-					}
-				}
+				treeCount++
+				trees = append(trees, Tree{treeCount, point{x, y}})
 			}
 		}
 	}
+
+	for i, treeA := range trees {
+		for j := i + 1; j < len(trees); j++ {
+			treeB := trees[j]
+			dx := treeB.position.x - treeA.position.x
+			dy := treeB.position.y - treeA.position.y
+
+			if !includeRotated && dx > 0 {
+				break
+			}
+			if dy <= 0 {
+				continue
+			}
+			pointC := point{treeB.position.x + dy, treeB.position.y - dx}
+			pointD := point{treeA.position.x + dy, treeA.position.y - dx}
+			if IsTree(pointC, gridMaxX, gridMaxY, grid) && IsTree(pointD, gridMaxX, gridMaxY, grid) {
+				squareCount++
+			}
+		}
+	}
+
 	return squareCount
 }
 
