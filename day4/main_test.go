@@ -1,0 +1,76 @@
+package main
+
+import "testing"
+
+func TestMinInstructions(t *testing.T) {
+	tests := []struct {
+		barcode string
+		want    int
+	}{
+		{barcode: "rgbrgbrgbr", want: 3},
+		{barcode: "?rv", want: 2},
+		{barcode: "o??v???y", want: 5},
+		{barcode: "??bg?v??", want: 4},
+		{barcode: "??b?????", want: 1},
+		{barcode: "???", want: 1},
+		{barcode: "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", want: 16},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.barcode, func(t *testing.T) {
+			got := minInstructions(tc.barcode)
+			if got != tc.want {
+				t.Errorf("minInstructions(%q) = %d, want %d", tc.barcode, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestTotalInstructions(t *testing.T) {
+	tests := []struct {
+		name          string
+		input         string
+		stripNewlines bool
+		want          int
+	}{
+		{
+			name: "task1",
+			input: `rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???`,
+			stripNewlines: false,
+			want:          16,
+		},
+		{
+			name: "task2",
+			input: `rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r`,
+			stripNewlines: true,
+			want:          16,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got := totalInstructions(tc.input, tc.stripNewlines)
+			if got != tc.want {
+				t.Errorf("totalInstructions(..., %v) = %d, want %d", tc.stripNewlines, got, tc.want)
+			}
+		})
+	}
+}
