@@ -5,26 +5,64 @@ import (
 	"log"
 	"os"
 	"strconv"
+	"strings"
 )
 
 // pressButton applies a single microwave button instruction to the current display value.
 func pressButton(value int, button string) int {
 	// TODO: implement button operations ([A], [*A], [/A], [A->B], [oct], [bksp])
+	trimmed := strings.Trim(button, "[]")
 
-	if button == "[bksp]" {
+	if trimmed == "bksp" {
 		if value < 10 {
 			return 0
 		} else {
-			fmt.Println(value / 10)
 			return value / 10
 		}
 	}
-	if button == "[oct]" {
+	if trimmed == "oct" {
 		val, err := strconv.Atoi(strconv.FormatInt(int64(value), 8))
 		if err != nil {
 			log.Fatal("Invalid conversion to Oct....")
 		}
 
+		return val
+	}
+
+	// The replacement Button "[A->B]"
+	if a, b, ok := strings.Cut(trimmed, "->"); ok {
+		replaced := strings.ReplaceAll(strconv.Itoa(value), a, b)
+		val, err := strconv.Atoi(replaced)
+		if err != nil {
+			log.Fatal("Invalid replacement result:", err)
+		}
+		return val
+	}
+	if strings.HasPrefix(trimmed, "/") || strings.HasPrefix(trimmed, "*") {
+		operand, err := strconv.Atoi(trimmed[1:])
+		if err != nil {
+			log.Fatal("Invalid operand:", err)
+		}
+		if trimmed[0] == '/' {
+			return value / operand
+		}
+		return value * operand
+	}
+
+	replacement, err := strconv.Atoi(trimmed)
+	if err != nil {
+		log.Fatal("Not a digit!")
+	}
+
+	if value >= 0 && replacement > 0 {
+		var exisitingDigit = ""
+		if value != 0 {
+			exisitingDigit = strconv.Itoa(value)
+		}
+		val, err := strconv.Atoi(exisitingDigit + trimmed)
+		if err != nil {
+			log.Fatal("Not a valid answer.")
+		}
 		return val
 	}
 
