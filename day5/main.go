@@ -72,8 +72,29 @@ func pressButton(value int, button string) int {
 // sumReachable returns the sum of all distinct numbers reachable from 0
 // in at most maxPresses button presses for the given button list input.
 func sumReachable(input string, maxPresses int) int {
-	// TODO: parse buttons and find all distinct reachable values within maxPresses
-	return 0
+	buttons := strings.Fields(input)
+	seen := map[int]bool{0: true}
+	frontier := []int{0}
+
+	for press := 0; press < maxPresses && len(frontier) > 0; press++ {
+		var nextFrontier []int
+		for _, val := range frontier {
+			for _, button := range buttons {
+				nextVal := pressButton(val, button)
+				if !seen[nextVal] {
+					seen[nextVal] = true
+					nextFrontier = append(nextFrontier, nextVal)
+				}
+			}
+		}
+		frontier = nextFrontier
+	}
+
+	total := 0
+	for val := range seen {
+		total += val
+	}
+	return total
 }
 
 func main() {
