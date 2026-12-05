@@ -24,6 +24,11 @@ func TestPressButton(t *testing.T) {
 		{name: "bksp two digits", value: 26, button: "[bksp]", want: 2},
 		{name: "bksp single digit", value: 2, button: "[bksp]", want: 0},
 		{name: "bksp zero", value: 0, button: "[bksp]", want: 0},
+		{name: "4-digit limit allows 4 digits", value: 4096, button: "[*2]", want: 8192},
+		{name: "4-digit limit blocks 5 digits on multiply", value: 8192, button: "[*2]", want: 8192},
+		{name: "4-digit limit blocks 5 digits on append", value: 9999, button: "[9]", want: 9999},
+		{name: "4-digit limit blocks 5 digits on octal", value: 9999, button: "[oct]", want: 9999},
+		{name: "4-digit limit blocks 5+ digits on replace", value: 999, button: "[9->10]", want: 999},
 	}
 
 	for _, tc := range tests {
@@ -87,6 +92,8 @@ func TestSumReachable(t *testing.T) {
 		{name: "one press", input: exampleInput, maxPresses: 1, want: 9},
 		{name: "two presses", input: exampleInput, maxPresses: 2, want: 204},
 		{name: "readme example (three presses)", input: exampleInput, maxPresses: 3, want: 4268},
+		// maxPresses < 0 indicates no press limit (Part 2)
+		{name: "readme part 2 (unlimited presses)", input: exampleInput, maxPresses: -1, want: 35332647},
 	}
 
 	for _, tc := range tests {
