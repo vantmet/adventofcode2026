@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 )
 
 // pressButton applies a single microwave button instruction to the current display value.
@@ -18,6 +19,15 @@ func pressButton(value int, button string) int {
 			return value / 10
 		}
 	}
+	if button == "[oct]" {
+		val, err := strconv.Atoi(strconv.FormatInt(int64(value), 8))
+		if err != nil {
+			log.Fatal("Invalid conversion to Oct....")
+		}
+
+		return val
+	}
+
 	return 0
 }
 
