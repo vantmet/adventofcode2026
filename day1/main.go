@@ -17,7 +17,7 @@ type kv struct {
 func main() {
 	var input = getInput()
 	var elements = mapElements(input)
-	fmt.Printf("The elements are: %s\n", elements)
+	fmt.Printf("The elements are: %v\n", elements)
 	var highresult = htotalValue(elements)
 	var lowresult = ltotalValue(elements)
 	fmt.Printf("The three most common elements are: %d, %d, and %d\n", elements[0].key, elements[1].key, elements[2].key)
