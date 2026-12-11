@@ -1,0 +1,61 @@
+# Docker Compose for running tests with different configurations
+
+version: '3.8'
+
+services:
+  test-go-latest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1.27.3"
+    environment:
+      - CGO_ENABLED=0
+    command: go test -v ./...
+
+  test-go-alpine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1.27.3-alpine"
+    environment:
+      - CGO_ENABLED=0
+    command: go test -v ./...
+
+  # Run specific day tests
+  test-day1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1.27.3-alpine"
+    working_dir: /app/day1
+    command: go test -v
+
+  test-day2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1.27.3-alpine"
+    working_dir: /app/day2
+    command: go test -v
+
+  test-day3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1.27.3-alpine"
+    working_dir: /app/day3
+    command: go test -v
+
+  # Run only integration tests
+  test-integration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1.27.3-alpine"
+    command: go test -v -run InContainer ./...
